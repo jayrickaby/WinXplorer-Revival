@@ -44,6 +44,7 @@ Item {
             }
         }
 
+
         Row {
             id: separatorLines
 
@@ -190,6 +191,7 @@ Item {
                 pixelAligned: true
                 delegate: MouseArea {
                     id: fileRoot
+                    acceptedButtons: Qt.LeftButton | Qt.RightButton
 
                     required property var model
                     required property int index
@@ -199,15 +201,22 @@ Item {
 
                     hoverEnabled: true
 
-                    onClicked: {
-                        viewArea.forceActiveFocus();
-                        listView.selectedIndex = model.index;
+                    onClicked: (mouse)=> {
+                        if (mouse.button === Qt.LeftButton) {
+                            viewArea.forceActiveFocus();
+                            listView.selectedIndex = model.index;
+                        }
+                        else if (mouse.button === Qt.RightButton) {
+                            var screenPos = fileRoot.mapToGlobal(mouse.x, mouse.y)
+                            filesModel.showContextMenu(index, screenPos.x, screenPos.y);
+                        }
                     }
                     onDoubleClicked: {
                         viewArea.forceActiveFocus();
                         listView.selectedIndex = model.index;
                         filesModel.trigger(index);
                     }
+
 
                     BorderImage {
                         readonly property string state: {

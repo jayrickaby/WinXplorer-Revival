@@ -5,6 +5,10 @@
 #include <QAudioOutput>
 #include <QtConcurrent/QtConcurrent>
 #include <QFuture>
+#include <KFileItem>
+#include <KFileItemActions>
+#include <KFileItemListProperties>
+#include <QMenu>
 
 FilesModel::FilesModel(QObject *parent)
     : QAbstractListModel{parent}
@@ -307,5 +311,28 @@ int FilesModel::count()
 {
     return m_files.length();
 }
+
+void FilesModel::showContextMenu(const int &index, int x, int y) {
+    if (index < 0 || index >= m_files.length()) {
+        return;
+    }
+
+    QUrl url {QUrl::fromLocalFile(m_files.at(index)->path)};
+    KFileItem item(url);
+    KFileItemList items = {item};
+
+    KFileItemListProperties props(items);
+
+    auto *menu = new QMenu;
+
+    auto *actions = new KFileItemActions(menu);
+    actions->setItemListProperties(props);
+    actions->insertOpenWithActionsTo(nullptr, menu, QStringList());
+    //actions->createServiceMenuActions();
+
+    menu->popup(QPoint(x, y));
+    connect(menu, &QMenu::aboutToHide, menu, &QMenu::deleteLater);
+}
+
 
 #include "moc_filesmodel.cpp"

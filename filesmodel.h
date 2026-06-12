@@ -147,6 +147,8 @@ public:
     Q_INVOKABLE void trigger(const int &index);
     Q_INVOKABLE void trigger(const QString &path);
 
+    Q_INVOKABLE void showContextMenu(const int &index, int x, int y);
+
 public slots:
     void applyFileList(const QList<QSharedPointer<FileDelegate>> fileList);
     void refreshFileList();
@@ -174,5 +176,6 @@ private:
     QStringList m_forwardHistory;
     QStringList m_backHistory;
 };
+
 
 #endif // FILESMODEL_H
