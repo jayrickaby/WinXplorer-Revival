@@ -8,7 +8,8 @@ set(CMAKE_AUTORCC ON)
 set(QT_QML_GENERATE_QMLLS_INI ON)
 
 find_package(KF6WindowSystem)
-find_package(KF6KIO)
+find_package(KF6KIO REQUIRED COMPONENTS KIOCore KIOWidgets)
+find_package(KF6CoreAddons REQUIRED)
 find_package(Qt6 REQUIRED COMPONENTS
     Core Widgets
     Quick Multimedia
@@ -66,6 +67,8 @@ target_link_libraries(winxplorer
     PUBLIC
         KF6::WindowSystem
         KF6::KIOCore
+        KF6::KIOWidgets
+        KF6::CoreAddons
 )
 
 include(GNUInstallDirs)
