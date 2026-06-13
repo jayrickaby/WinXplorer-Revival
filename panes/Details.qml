@@ -49,6 +49,7 @@ Item {
     Row {
         id: detailsRow
         height: sharedHeight
+        spacing: 16
         topPadding: 4
         leftPadding: 14
         anchors {
@@ -58,9 +59,6 @@ Item {
             right: parent.right
             rightMargin: 4
         }
-
-        spacing: 2
-
 
         Kirigami.Icon {
             id: icon
@@ -72,13 +70,15 @@ Item {
             source: detailsPane.iconName
         }
 
-        Item { id: spacerIconToPane; width: 7; height: 1 }
-
         ColumnLayout {
-            anchors.top: parent.top
+            anchors{
+                top: parent.top
+                topMargin: 6
+            }
 
             uniformCellSizes: true
             spacing: 2
+
 
             Text {
                 text: detailsPane.header
