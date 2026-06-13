@@ -20,6 +20,7 @@ Item {
     implicitHeight: sharedHeight
 
     Rectangle {
+        id: shadowBG
         border.width: 0
         anchors.fill: parent
 
@@ -46,6 +47,7 @@ Item {
     // }
 
     Row {
+        id: detailsRow
         height: sharedHeight
         topPadding: 4
         anchors {
@@ -59,6 +61,7 @@ Item {
         spacing: 2
 
         Item {
+            id: spacerStart
             x: 0
             width: 12
             height: 1
@@ -74,7 +77,7 @@ Item {
             source: detailsPane.iconName
         }
 
-        Item { width: 7; height: 1 }
+        Item { id: spacerIconToPane; width: 7; height: 1 }
 
         ColumnLayout {
             anchors.top: parent.top
