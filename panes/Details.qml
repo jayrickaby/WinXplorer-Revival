@@ -50,6 +50,7 @@ Item {
         id: detailsRow
         height: sharedHeight
         topPadding: 4
+        leftPadding: 14
         anchors {
             bottom: parent.bottom
             left: parent.left
@@ -60,12 +61,6 @@ Item {
 
         spacing: 2
 
-        Item {
-            id: spacerStart
-            x: 0
-            width: 12
-            height: 1
-        }
 
         Kirigami.Icon {
             id: icon
