@@ -15,33 +15,39 @@ Item {
     readonly property string size: root.selectedFile != null ? root.selectedFile.model.size : ""
     readonly property string dateCreated: root.selectedFile != null ? root.selectedFile.model.createdDate : ""
 
-    implicitHeight: 52
+    property int sharedHeight: 52
+
+    implicitHeight: sharedHeight
 
     Rectangle {
+        border.width: 0
         anchors.fill: parent
 
         gradient: Gradient {
-            orientation: Gradient.Horizontal
-            GradientStop { position: 0.5; color: "#f3fbfe" }
-            GradientStop { position: 1.0; color: "#bbd9f0" }
+            orientation: Gradient.Vertical
+
+            GradientStop { position: 0.0; color: "#ccd9ea" }
+            GradientStop { position: 0.08; color: "#f1f5fb" }
+
         }
     }
 
-    BorderImage {
-        anchors.fill: parent
+    // BorderImage {
+    //     visible: false
+    //     anchors.fill: parent
 
-        border {
-            top: 6
-            bottom: 0
-            left: 1
-            right: 1
-        }
-        source: "qrc:/aero/misc/detailsShadow.png"
-    }
+    //     border {
+    //         top: 4
+    //         bottom: 0
+    //         left: 1
+    //         right: 1
+    //     }
+    //     source: "qrc:/aero/misc/detailsShadow.png"
+    // }
 
     Row {
-        height: 52
-        topPadding: 3
+        height: sharedHeight
+        topPadding: 4
         anchors {
             bottom: parent.bottom
             left: parent.left
