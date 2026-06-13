@@ -15,7 +15,7 @@ Item {
     readonly property string size: root.selectedFile != null ? root.selectedFile.model.size : ""
     readonly property string dateCreated: root.selectedFile != null ? root.selectedFile.model.createdDate : ""
 
-    implicitHeight: 70
+    implicitHeight: 52
 
     Rectangle {
         anchors.fill: parent
@@ -40,6 +40,8 @@ Item {
     }
 
     Row {
+        height: 52
+        topPadding: 3
         anchors {
             bottom: parent.bottom
             left: parent.left
@@ -48,13 +50,20 @@ Item {
             rightMargin: 4
         }
 
-        spacing: 4
+        spacing: 2
+
+        Item {
+            x: 0
+            width: 12
+            height: 1
+        }
 
         Kirigami.Icon {
             id: icon
 
-            width: 64
+            width: 45
             height: width
+            roundToIconSize: false
 
             source: detailsPane.iconName
         }
@@ -117,5 +126,6 @@ Item {
                 Text { text: detailsPane.dateCreated }
             }
         }
+
     }
 }
