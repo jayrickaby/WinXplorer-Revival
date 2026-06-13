@@ -1,2 +1,18 @@
+# Build Stuff
 build/
-CMakeLists.txt.user*
+cmake-build-debug/
+
+# IDE Stuff
+.idea/
+
+# QT Stuff
+.qtc_clangd/
+.qtcreator/
+.qmlls.ini
+CMakeLists.txt.*
+*.cflags
+*.config
+*.creator
+*.cxxflag
+*.files
+*.includes
